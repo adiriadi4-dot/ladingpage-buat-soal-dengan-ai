@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoalCraft AI Pro v3.2 — Generator Soal HOTS, Kisi-Kisi & Kartu Soal Otomatis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #090d16;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Mesh & Grid */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(99, 102, 241, 0.15) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(1.5deg); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.45; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.06); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        .animate-float-delayed {
+            animation: floatSlow 7s ease-in-out 2s infinite;
+        }
+
+        .animate-glow {
+            animation: pulseGlow 5s ease-in-out infinite;
+        }
+
+        .btn-shimmer {
+            background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 40%, #f59e0b 50%, #7c3aed 60%, #4f46e5 100%);
+            background-size: 200% auto;
+            animation: shimmer 4s linear infinite;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+
+        .glass-card-hover {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card-hover:hover {
+            transform: translateY(-6px);
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 20px 40px -15px rgba(79, 70, 229, 0.35);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Gradient Text */
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #fde68a 0%, #f59e0b 50%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-indigo {
+            background: linear-gradient(135deg, #a5b4fc 0%, #818cf8 50%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-grid-pattern selection:bg-indigo-500 selection:text-white">
+
+    <!-- Ambient Glow Orbs -->
+    <div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-indigo-600/20 blur-[120px] pointer-events-none animate-glow z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[500px] h-[500px] rounded-full bg-violet-600/20 blur-[120px] pointer-events-none animate-glow z-0"></div>
+
+    <!-- STICKY TOP NAVBAR -->
+    <nav class="sticky top-0 z-50 glass-card border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="bg-gradient-to-br from-indigo-500 to-violet-600 p-2 rounded-xl shadow-lg shadow-indigo-500/30">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold text-lg tracking-tight text-white">SoalCraft <span class="text-amber-400">AI Pro</span></span>
+                    <span class="ml-1.5 text-[10px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded-full">v3.2</span>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-7 text-xs font-semibold text-slate-300">
+                <a href="#masalah" class="hover:text-white transition">Kenapa SoalCraft?</a>
+                <a href="#output" class="hover:text-white transition">Output 4-in-1</a>
+                <a href="#fitur" class="hover:text-white transition">Fitur Unggulan</a>
+                <a href="#cara-kerja" class="hover:text-white transition">Cara Kerja</a>
+                <a href="#faq" class="hover:text-white transition">FAQ</a>
+            </div>
+
+            <a href="#harga" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-lg shadow-amber-500/25 transition transform hover:scale-105 flex items-center gap-1.5">
+                <span>Dapatkan Akses</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative z-10 pt-14 pb-20 lg:pt-20 lg:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Hero Left Copy -->
+            <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-950/90 border border-indigo-500/40 text-indigo-300 text-xs font-bold shadow-inner">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>Edisi Terbaru 2026 • Kurikulum Merdeka (Deep Learning) & KBC Kemenag</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.12] text-white">
+                    Susun Soal HOTS, Kisi-Kisi & Kartu Soal <span class="text-gradient-gold">4-in-1 Otomatis</span> dalam 3 Menit!
+                </h1>
+
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    Tinggalkan lembur berjam-jam merapikan tabel Word. Masukkan topik atau Capaian Pembelajaran (CP), dan biarkan <strong class="text-white">SoalCraft AI Pro v3.2</strong> menyusun Naskah Ujian siap cetak lengkap dengan kop resmi, Kisi-Kisi, Kartu Soal, hingga Kunci & Rubrik Penskoran.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#harga" class="w-full sm:w-auto btn-shimmer text-white font-extrabold text-sm px-7 py-4 rounded-2xl shadow-xl shadow-indigo-600/30 hover:shadow-indigo-500/50 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <i data-lucide="zap" class="w-5 h-5 text-amber-300"></i>
+                        <span>MILIKI SOALCRAFT AI PRO SEKARANG</span>
+                    </a>
+                    <a href="#output" class="w-full sm:w-auto glass-card hover:bg-slate-800/80 text-slate-200 font-bold text-sm px-6 py-4 rounded-2xl transition flex items-center justify-center gap-2">
+                        <i data-lucide="eye" class="w-4 h-4 text-indigo-400"></i>
+                        <span>Lihat Hasil Outputnya</span>
+                    </a>
+                </div>
+
+                <!-- Trust Micro-Badges -->
+                <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg mx-auto lg:mx-0 text-left">
+                    <div class="flex items-center gap-2 text-xs text-slate-300">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                        <span>100% Tanpa Biaya Bulanan</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs text-slate-300">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                        <span>40+ Mapel SD–SMA/SMK</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs text-slate-300">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                        <span>Ekspor Word 4-in-1 Rapi</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Right Interactive Mockup Preview -->
+            <div class="lg:col-span-5 relative">
+                <div class="animate-float glass-card rounded-3xl p-5 shadow-2xl border border-indigo-500/30 relative">
+                    <!-- Top Browser Bar -->
+                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                        </div>
+                        <span class="text-[11px] font-mono text-slate-400 bg-slate-900/90 px-3 py-1 rounded-full border border-slate-800">SoalCraft AI Pro v3.2 Live</span>
+                    </div>
+
+                    <!-- Interactive Tab Preview inside Mockup -->
+                    <div class="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-indigo-300 flex items-center gap-1.5">
+                                <i data-lucide="file-check-2" class="w-4 h-4 text-emerald-400"></i> Paket Perangkat Terbuat:
+                            </span>
+                            <span class="text-[10px] font-bold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">Siap Cetak Word/PDF</span>
+                        </div>
+
+                        <!-- Simulated Document Paper -->
+                        <div class="bg-white text-slate-900 rounded-xl p-4 shadow-inner text-[11px] font-serif space-y-2.5">
+                            <div class="border-b-2 border-slate-900 pb-1.5 text-center">
+                                <div class="font-bold text-[10px] tracking-wider">PEMERINTAH PROVINSI / YAYASAN PENDIDIKAN</div>
+                                <div class="font-extrabold text-xs">ASESMEN SUMATIF AKHIR SEMESTER 2026/2027</div>
+                            </div>
+                            <div class="bg-slate-100 p-2 rounded border border-slate-300 text-[10px] italic">
+                                <strong>Stimulus HOTS:</strong> Sebuah sekolah merencanakan pemasangan PLTS atap dengan efisiensi 20% dan intensitas radiasi 500 W/m²...
+                            </div>
+                            <div class="font-bold text-[11px]">
+                                1. Luas minimum panel surya yang harus dipasang adalah ....
+                            </div>
+                            <div class="grid grid-cols-2 gap-1 text-[10px] text-slate-700 pl-2">
+                                <div>A. 15 m²</div>
+                                <div>C. 25 m²</div>
+                                <div>B. 20 m²</div>
+                                <div class="font-bold text-indigo-700">D. 30 m² ✓</div>
+                            </div>
+                        </div>
+
+                        <!-- 4-in-1 Pills -->
+                        <div class="grid grid-cols-4 gap-1.5 pt-1 text-center text-[10px] font-bold">
+                            <div class="bg-indigo-600 text-white py-1.5 rounded-lg shadow">Naskah</div>
+                            <div class="bg-slate-800 text-slate-300 py-1.5 rounded-lg border border-slate-700">Kisi-Kisi</div>
+                            <div class="bg-slate-800 text-slate-300 py-1.5 rounded-lg border border-slate-700">Kartu Soal</div>
+                            <div class="bg-slate-800 text-slate-300 py-1.5 rounded-lg border border-slate-700">Kunci</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Badge Bottom Left -->
+                <div class="animate-float-delayed hidden sm:flex items-center gap-3 glass-card px-4 py-3 rounded-2xl border border-amber-400/40 shadow-xl absolute -bottom-6 -left-6">
+                    <div class="bg-amber-500/20 p-2 rounded-xl text-amber-400">
+                        <i data-lucide="cpu" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs font-extrabold text-white">Dual AI Engine</div>
+                        <div class="text-[11px] text-slate-300">Gratis Copy-Paste / API Key</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAIN POINTS SECTION -->
+    <section id="masalah" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/70">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-rose-400">Realita Administrasi Guru</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Apakah Anda Sering Mengalami Hal Ini Menjelang Ujian?</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+            <div class="glass-card glass-card-hover p-6 rounded-3xl border-t-2 border-t-rose-500/60">
+                <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center mb-4">
+                    <i data-lucide="clock" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">Waktu Habis Hanya untuk Formatting</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Menyusun naskah soal di Word sering berantakan saat mengatur kolom opsi A–E, spasi, kop sekolah, hingga mengetik rumus matematika atau fisika.
+                </p>
+            </div>
+
+            <div class="glass-card glass-card-hover p-6 rounded-3xl border-t-2 border-t-amber-500/60">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4">
+                    <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">Buntu Mencari Stimulus HOTS</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Tuntutan Kurikulum Merdeka (Deep Learning) dan AKM mewajibkan soal berbasis studi kasus nyata (C4–C6), bukan sekadar hafalan definisi biasa.
+                </p>
+            </div>
+
+            <div class="glass-card glass-card-hover p-6 rounded-3xl border-t-2 border-t-indigo-500/60">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mb-4">
+                    <i data-lucide="layers" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">Harus Membuat 4 Dokumen Terpisah</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Setelah soal selesai, masih harus membuat tabel Kisi-Kisi, menyalin ulang ke format Kartu Soal untuk supervisi, lalu menyusun Rubrik Penskoran.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4-IN-1 DELIVERABLE SHOWCASE -->
+    <section id="output" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/70">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Solusi Cerdas 1-Klik</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Sekali Proses, Langsung Jadi <span class="text-gradient-indigo">4 Dokumen Administrasi</span></h2>
+            <p class="text-sm sm:text-base text-slate-400 mt-3">Seluruh dokumen saling terintegrasi nomor dan materinya, siap diunduh menjadi satu file Microsoft Word (.doc) rapi.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+            <div class="glass-card glass-card-hover p-6 rounded-3xl relative overflow-hidden">
+                <div class="text-4xl font-black text-indigo-500/20 absolute right-4 top-3">01</div>
+                <div class="w-11 h-11 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center mb-4">
+                    <i data-lucide="file-text" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-base font-extrabold text-white mb-2">Naskah Ujian Siswa</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Dilengkapi kop dinas/yayasan, identitas ujian, kotak stimulus kontekstual, opsi PG rapi, PG Kompleks, hingga garis jawaban Uraian.
+                </p>
+            </div>
+
+            <div class="glass-card glass-card-hover p-6 rounded-3xl relative overflow-hidden">
+                <div class="text-4xl font-black text-emerald-500/20 absolute right-4 top-3">02</div>
+                <div class="w-11 h-11 rounded-xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center mb-4">
+                    <i data-lucide="table-2" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-base font-extrabold text-white mb-2">Kisi-Kisi Penulisan Soal</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Tabel kisi-kisi standar berisi Nomor, Materi Pokok, Indikator Soal (ABCD), Level Kognitif (L1/L2/L3), Bentuk Soal, dan Nomor Butir.
+                </p>
+            </div>
+
+            <div class="glass-card glass-card-hover p-6 rounded-3xl relative overflow-hidden">
+                <div class="text-4xl font-black text-amber-500/20 absolute right-4 top-3">03</div>
+                <div class="w-11 h-11 rounded-xl bg-amber-600/20 text-amber-400 flex items-center justify-center mb-4">
+                    <i data-lucide="id-card" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-base font-extrabold text-white mb-2">Kartu Soal HOTS</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Format kartu soal kotak standar telaah & akreditasi sekolah per butir soal lengkap dengan rumusan stimulus, kunci, dan bobot skor.
+                </p>
+            </div>
+
+            <div class="glass-card glass-card-hover p-6 rounded-3xl relative overflow-hidden">
+                <div class="text-4xl font-black text-violet-500/20 absolute right-4 top-3">04</div>
+                <div class="w-11 h-11 rounded-xl bg-violet-600/20 text-violet-400 flex items-center justify-center mb-4">
+                    <i data-lucide="check-square" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-base font-extrabold text-white mb-2">Kunci & Rubrik Skor</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Tabel kunci jawaban, pembahasan langkah demi langkah, rubrik penskoran soal esai, dan rumus konversi nilai akhir otomatis.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEY FEATURES GRID -->
+    <section id="fitur" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-800/70">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-400">Fitur Profesional</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Dirancang Khusus untuk Standar Pendidikan Indonesia</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+            <div class="glass-card p-6 rounded-3xl flex gap-4 items-start">
+                <div class="bg-indigo-500/20 p-3 rounded-2xl text-indigo-400 shrink-0">
+                    <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white text-base mb-1">Kurikulum Merdeka & KBC Kemenag</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Mendukung pendekatan <strong>Deep Learning</strong> (Mindful, Meaningful, Joyful), <strong>Kurikulum Berbasis Cinta (KBC) Kemenag</strong>, hingga standar AKM Nasional.</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-3xl flex gap-4 items-start">
+                <div class="bg-emerald-500/20 p-3 rounded-2xl text-emerald-400 shrink-0">
+                    <i data-lucide="list-checks" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white text-base mb-1">40+ Pilihan Mata Pelajaran</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Lengkap dari SD/MI, SMP/MTs, hingga SMA/MA/SMK: Mapel Umum, IPA, IPS, Seni Budaya, Rumpun PAI Madrasah, Koding & KA, hingga input mapel kustom.</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-3xl flex gap-4 items-start">
+                <div class="bg-amber-500/20 p-3 rounded-2xl text-amber-400 shrink-0">
+                    <i data-lucide="sigma" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white text-base mb-1">Dukungan Rumus Eksakta (LaTeX)</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Penulisan pecahan, akar, pangkat, dan simbol Fisika/Kimia/Matematika tampil presisi di layar dan otomatis terkonversi rapi saat diekspor ke Word.</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-3xl flex gap-4 items-start">
+                <div class="bg-violet-500/20 p-3 rounded-2xl text-violet-400 shrink-0">
+                    <i data-lucide="cpu" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white text-base mb-1">2 Mode AI (100% Gratis Tanpa Kuota)</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Bisa pakai <strong>Mode Copy-Paste</strong> ke Gemini/ChatGPT gratis tanpa API Key, atau pasang <strong>Gemini API Key gratis</strong> untuk generate otomatis sekali klik.</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-3xl flex gap-4 items-start">
+                <div class="bg-rose-500/20 p-3 rounded-2xl text-rose-400 shrink-0">
+                    <i data-lucide="shuffle" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white text-base mb-1">Acak Paket A/B & Edit Langsung</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Acak nomor soal menjadi Paket A dan B dalam sekali klik untuk mencegah menyontek, serta edit teks soal atau kunci jawaban langsung di layar.</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-3xl flex gap-4 items-start">
+                <div class="bg-sky-500/20 p-3 rounded-2xl text-sky-400 shrink-0">
+                    <i data-lucide="download" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white text-base mb-1">Ekspor Word, Excel, PDF & CBT</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Unduh paket lengkap 4-in-1 ke Microsoft Word (.doc), rekap Excel (.xlsx), cetak PDF, hingga format Moodle GIFT & JSON untuk ujian CBT sekolah.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS (3 STEPS) -->
+    <section id="cara-kerja" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-slate-800/70">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-400">Mudah Digunakan</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">3 Langkah Praktis Menyusun Perangkat Ujian</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+            <div class="text-center space-y-3">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white font-black text-2xl flex items-center justify-center shadow-lg shadow-indigo-500/30">1</div>
+                <h3 class="text-lg font-bold text-white">Pilih Kurikulum & Mapel</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">Isi identitas kop sekolah, pilih mata pelajaran, jenjang kelas, topik/CP, serta jumlah PG, PG Kompleks, dan Esai.</p>
+            </div>
+
+            <div class="text-center space-y-3">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white font-black text-2xl flex items-center justify-center shadow-lg shadow-violet-500/30">2</div>
+                <h3 class="text-lg font-bold text-white">Generate Paket Soal AI</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">Gunakan Mode Tanpa API Key (salin-tempel dari Gemini/ChatGPT gratis) atau klik langsung dengan Gemini API Key.</p>
+            </div>
+
+            <div class="text-center space-y-3">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-slate-950 font-black text-2xl flex items-center justify-center shadow-lg shadow-amber-500/30">3</div>
+                <h3 class="text-lg font-bold text-white">Unduh Word 4-in-1 & Cetak</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">Tinjau hasil Naskah, Kisi-Kisi, Kartu Soal & Kunci, lalu klik ekspor ke Microsoft Word siap tanda tangan.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING & CTA SECTION -->
+    <section id="harga" class="relative z-10 py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-slate-800/70">
+        <div class="glass-card rounded-[32px] p-8 sm:p-12 border-2 border-amber-400/50 shadow-2xl shadow-indigo-950/80 relative overflow-hidden reveal">
+            <div class="absolute top-0 right-0 bg-gradient-to-l from-amber-500 to-yellow-400 text-slate-950 font-black text-[11px] uppercase tracking-wider px-5 py-1.5 rounded-bl-2xl">
+                Penawaran Spesial Guru
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">
+                        Akses Penuh <span class="text-gradient-gold">SoalCraft AI Pro v3.2</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Investasi sekali bayar untuk menghemat puluhan jam kerja Anda setiap semester. Tanpa biaya berlangganan bulanan atau tahunan!
+                    </p>
+
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 pt-2">
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span>Akses Web App SoalCraft AI Pro v3.2 (Bisa di Laptop & HP)</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span>Generator Otomatis Naskah + Kisi-Kisi + Kartu Soal + Kunci</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span>Support Mode Gratis (Tanpa API) & Mode Gemini API</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span><strong>BONUS:</strong> Buku Panduan PDF Langkah demi Langkah</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-5 bg-slate-900/95 border border-slate-800 rounded-3xl p-6 text-center space-y-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Lisensi Personal Guru</div>
+                    <div>
+                        <div class="text-sm text-rose-400 line-through font-semibold">Rp 199.000</div>
+                        <div class="text-4xl font-black text-white mt-0.5">Rp 50.000</div>
+                        <div class="text-[11px] text-emerald-400 font-semibold mt-1">Sekali Bayar • Akses Jangka Panjang</div>
+                    </div>
+
+                    <a href="http://lynk.id/riadi401/jng0qxoe9gg0/checkout" target="_blank" rel="noopener noreferrer" class="block w-full btn-shimmer text-white font-black text-sm py-4 px-5 rounded-2xl shadow-lg shadow-indigo-600/40 hover:scale-[1.02] transition">
+                        BELI SEKARANG &rarr;
+                    </a>
+
+                    <p class="text-[10px] text-slate-400 leading-normal">
+                        Akses aplikasi & panduan PDF langsung dikirim otomatis setelah pembayaran berhasil.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="relative z-10 py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-slate-800/70">
+        <div class="text-center mb-10 reveal">
+            <h2 class="text-2xl sm:text-3xl font-black text-white">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+        </div>
+
+        <div class="space-y-3 reveal">
+            <details class="glass-card rounded-2xl p-5 group cursor-pointer" open>
+                <summary class="font-bold text-sm text-white flex items-center justify-between list-none">
+                    <span>Apakah perlu menginstal aplikasi di laptop atau HP?</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-indigo-400 group-open:rotate-180 transition"></i>
+                </summary>
+                <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                    Tidak perlu instalasi sama sekali. SoalCraft AI Pro v3.2 berjalan langsung melalui browser (Google Chrome, Edge, Safari) di Laptop, PC, Tablet, maupun HP Android/iPhone.
+                </p>
+            </details>
+
+            <details class="glass-card rounded-2xl p-5 group cursor-pointer">
+                <summary class="font-bold text-sm text-white flex items-center justify-between list-none">
+                    <span>Apakah ada biaya bulanan atau beli token AI lagi?</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-indigo-400 group-open:rotate-180 transition"></i>
+                </summary>
+                <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                    Tidak ada biaya bulanan. Anda bisa menggunakan <strong>Mode Tanpa API Key</strong> yang 100% gratis selamanya menggunakan akun Gemini atau ChatGPT biasa, atau menggunakan Gemini API Key gratis dari Google AI Studio.
+                </p>
+            </details>
+
+            <details class="glass-card rounded-2xl p-5 group cursor-pointer">
+                <summary class="font-bold text-sm text-white flex items-center justify-between list-none">
+                    <span>Apakah hasil unduhan Word-nya masih perlu dirapikan manual?</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-indigo-400 group-open:rotate-180 transition"></i>
+                </summary>
+                <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                    Tidak perlu. Sistem ekspor Word (.doc) sudah dirancang dengan ukuran kertas A4, margin standar, font Times New Roman, tabel kisi-kisi/kartu soal rapi, serta kolom tanda tangan guru penyusun yang siap cetak.
+                </p>
+            </details>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 border-t border-slate-800/80 py-8 px-4 text-center text-xs text-slate-500">
+        <p class="font-semibold text-slate-400">SoalCraft AI Pro v3.2 — Asisten Cerdas Perangkat Asesmen Guru Indonesia</p>
+        <p class="mt-1">&copy; 2026 Hak Cipta Dilindungi. Produk Digital Edukasi.</p>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Intersection Observer for Smooth Scroll Reveal Animations
+        const observerOptions = {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
